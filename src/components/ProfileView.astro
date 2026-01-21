@@ -20,7 +20,9 @@ import profPicture from "../../public/profile.jpg";
       />
     </div>
 
-    <h2 class="text-4xl font-bold my-3 text-center">Pablo Monardo</h2>
+    <h2 class="text-4xl 2xl:text-6xl font-bold my-3 text-center">
+      Pablo Monardo
+    </h2>
     <div class="text-center">
       <Badge> Actualmente trabajando </Badge>
     </div>
@@ -58,6 +60,12 @@ import profPicture from "../../public/profile.jpg";
   @media (max-width: 975px) {
     #profileView {
       display: none;
+    }
+  }
+  @media (min-width: 1536px) {
+    #profileView {
+      padding-left: 5rem;
+      margin: auto 0;
     }
   }
 </style>
