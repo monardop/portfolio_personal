@@ -10,7 +10,7 @@ const nextUrl = getRelativeLocaleUrl(nextLocale);
 <a
   href={nextUrl}
   aria-label={nextLocale === "en" ? "Switch to English" : "Cambiar a español"}
-  class="rounded-full border border-gray-300 px-3 py-2 dark:border-gray-700"
+  class="rounded-lg border border-gray-300 px-3 py-2 dark:border-gray-700 hover:bg-gray-500/20 transition-colors"
 >
   {nextLocale.toUpperCase()}
 </a>
