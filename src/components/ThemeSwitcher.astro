@@ -1,0 +1,86 @@
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Change theme"
+  aria-pressed="false"
+  class="flex cursor-pointer items-center justify-center rounded-lg p-2 transition-colors hover:bg-gray-500/20 max-w-fit"
+>
+  <span data-theme-icon class="text-md inline-block text-center font-medium">
+    🌙
+  </span>
+</button>
+
+<style>
+  [data-theme-icon] {
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease;
+  }
+
+  [data-theme-icon].is-changing {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-theme-icon] {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const THEME_KEY = "theme";
+
+  const getTheme = () =>
+    document.documentElement.classList.contains("dark") ? "dark" : "light";
+
+  const updateIcon = (button: Element) => {
+    const icon = button.querySelector("[data-theme-icon]");
+
+    if (!icon) return;
+
+    const isDark = getTheme() === "dark";
+
+    icon.textContent = isDark ? "🌙" : "☀️";
+
+    button.setAttribute("aria-pressed", String(isDark));
+  };
+
+  const animateIcon = (button: Element) => {
+    const icon = button.querySelector("[data-theme-icon]");
+
+    if (!icon) return;
+
+    icon.classList.add("is-changing");
+
+    window.setTimeout(() => {
+      updateIcon(button);
+
+      requestAnimationFrame(() => {
+        icon.classList.remove("is-changing");
+      });
+    }, 200);
+  };
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+
+    if (!(target instanceof Element)) return;
+
+    const button = target.closest("[data-theme-toggle]");
+
+    if (!button) return;
+
+    const nextTheme = getTheme() === "dark" ? "light" : "dark";
+
+    document.documentElement.classList.toggle("dark", nextTheme === "dark");
+
+    localStorage.setItem(THEME_KEY, nextTheme);
+
+    animateIcon(button);
+  });
+
+  // Synchronize the icon with the initial theme.
+  document.querySelectorAll("[data-theme-toggle]").forEach(updateIcon);
+</script>
