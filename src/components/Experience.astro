@@ -1,51 +1,96 @@
 ---
 import ExperienceItem from "./ExperienceItem.astro";
+const locale = Astro.currentLocale ?? "es";
 
 const EXPERIENCE = [
   {
-    date: "Diciembre 2024",
-    company: "UOSolutions",
-    title: "Desarrollador Frontend",
+    date: "Diciembre 2024 - Actualidad",
+    company: "UO Solutions",
+    title: "Desarrollador Full Stack / QA",
     description:
-      "Participo en múltiples proyectos con React, Next.js y TypeScript. Mi trabajo se centra en la implementación de funcionalidades, resolución de errores y optimización del rendimiento de las aplicaciones. Actualmente, me encargo del desarrollo frontend de varios proyectos, entre ellos un CRM entero.",
+      "Desarrollo funcionalidades, corrijo errores y optimizo el rendimiento de aplicaciones con React, Next.js y TypeScript. Soy responsable del frontend de varios proyectos, incluido un CRM completo.",
   },
   {
-    date: "Enero 2024",
+    date: "Enero 2022 - Octubre 2026",
     company: "Ayurveda",
-    title: "Mantenimiento de la web",
+    title: "Gestión y desarrollo web",
     description:
-      "Me encargo de hacer los arreglos pedidos, actualizaciones e implementaciones en los cursos de la web.",
+      "Mantengo y evoluciono la plataforma web de cursos: realizo ajustes, actualizaciones e implementaciones a pedido.",
   },
   {
-    date: "Enero 2024",
+    date: "Enero 2024 - Octubre 2024",
     company: "Innovance",
     title: "Profesor de programación",
     description:
-      "Fui responsable de la creación y entrega de un curso de programación inicial de 10 clases, diseñado específicamente para estudiantes de económicas.",
+      "Diseñé y dicté un curso inicial de programación de 10 clases para estudiantes de ciencias económicas.",
   },
   {
-    date: "Enero 2020",
+    date: "Enero 2020 - Actualidad",
     company: "Personal",
     title: "Profesor de matemática y programación",
     description:
-      "Enseñé fundamentos de la programación, además de dar clases particulares de matemática (principalmente análisis, discreta y álgebra) a alumnos de UNLaM, UBA y UTN.",
+      "Enseño fundamentos de programación y doy clases particulares de matemática (análisis, discreta y álgebra) a alumnos de UNLaM, UBA y UTN.",
   },
   {
-    date: "Julio 2016",
+    date: "Julio 2016 - Enero 2019",
     company: "Radixar",
     title: "Pasantía escolar",
     description:
-      "Llevé a cabo distintas tareas de maquetado y diseño web. También me encargué de algunas tareas de FrontEnd con JavaScript.",
+      "Realicé maquetado y diseño web, y participé en tareas de frontend con JavaScript y backend con C#.",
+  },
+];
+
+const EXPERIENCE_EN = [
+  {
+    date: "December 2024 - Present",
+    company: "UO Solutions",
+    title: "Full Stack Developer / QA",
+    description:
+      "I build features, fix bugs and optimize performance in applications using React, Next.js and TypeScript. I own the frontend of several projects, including a complete CRM.",
+  },
+  {
+    date: "January 2022 - October 2026",
+    company: "Ayurveda",
+    title: "Web Management and Development",
+    description:
+      "I maintain and evolve the online course platform, handling requested fixes, updates and new implementations.",
+  },
+  {
+    date: "January 2024 - October 2024",
+    company: "Innovance",
+    title: "Programming Instructor",
+    description:
+      "I designed and taught a 10-class introductory programming course for economics students.",
+  },
+  {
+    date: "January 2020 - Present",
+    company: "Personal",
+    title: "Math and Programming Tutor",
+    description:
+      "I teach programming fundamentals and tutor math (calculus, discrete math and algebra) for students at UNLaM, UBA and UTN.",
+  },
+  {
+    date: "July 2016 - January 2019",
+    company: "Radixar",
+    title: "School Internship",
+    description:
+      "I worked on web layout and design, and contributed to frontend tasks with JavaScript and backend tasks with C#.",
   },
 ];
 ---
 
 <ol class="relative mt-16">
   {
-    EXPERIENCE.map((experience) => (
-      <li class="">
-        <ExperienceItem {...experience} />
-      </li>
-    ))
+    locale === "es"
+      ? EXPERIENCE.map((experience) => (
+          <li class="">
+            <ExperienceItem {...experience} />
+          </li>
+        ))
+      : EXPERIENCE_EN.map((experience) => (
+          <li class="">
+            <ExperienceItem {...experience} />
+          </li>
+        ))
   }
 </ol>

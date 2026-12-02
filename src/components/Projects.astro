@@ -13,6 +13,9 @@ type Proyecto = {
 };
 
 const { proyecto } = Astro.props as { proyecto: Proyecto };
+
+const locale = Astro.currentLocale ?? "es";
+const isSpanish = locale === "es";
 ---
 
 <div
@@ -32,7 +35,7 @@ const { proyecto } = Astro.props as { proyecto: Proyecto };
     class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
     type="button"
   >
-    Ver más
+    {isSpanish ? "Expandir" : "Expand"}
     <svg
       class="rtl:rotate-180 w-3.5 h-3.5 ms-2"
       aria-hidden="true"
@@ -104,15 +107,17 @@ const { proyecto } = Astro.props as { proyecto: Proyecto };
               class="w-full text-gray-900 bg-white border border-gray-200 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white"
             >
               {
-                proyecto.tecnologiasUsadas.map((tecnologia: TecnologiasClaves ) => {
-                  const Icono = iconosTecnologias[tecnologia];
-                  return (
-                    <p class="relative inline-flex items-center w-full px-4 py-2 text-sm font-medium border-b border-gray-200 rounded-t-lg hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white dark:focus:ring-gray-500 dark:focus:text-white">
-                      {Icono && <Icono class="size-4 me-2.5" />}
-                      {tecnologia}
-                    </p>
-                  );
-                })
+                proyecto.tecnologiasUsadas.map(
+                  (tecnologia: TecnologiasClaves) => {
+                    const Icono = iconosTecnologias[tecnologia];
+                    return (
+                      <p class="relative inline-flex items-center w-full px-4 py-2 text-sm font-medium border-b border-gray-200 rounded-t-lg hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white dark:focus:ring-gray-500 dark:focus:text-white">
+                        {Icono && <Icono class="size-4 me-2.5" />}
+                        {tecnologia}
+                      </p>
+                    );
+                  },
+                )
               }
             </div>
           </div>
@@ -125,29 +130,29 @@ const { proyecto } = Astro.props as { proyecto: Proyecto };
               {
                 proyecto.tags.map((tagName: string) => {
                   return (
-                  <p class="relative inline-flex items-center w-full px-4 py-2 text-sm font-medium border-b border-gray-200 rounded-t-lg hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white dark:focus:ring-gray-500 dark:focus:text-white">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="size-4 me-2.5"
-                    >
-                      <>
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                        <path d="M3 8v4.172a2 2 0 0 0 .586 1.414l5.71 5.71a2.41 2.41 0 0 0 3.408 0l3.592 -3.592a2.41 2.41 0 0 0 0 -3.408l-5.71 -5.71a2 2 0 0 0 -1.414 -.586h-4.172a2 2 0 0 0 -2 2z" />
-                        <path d="M18 19l1.592 -1.592a4.82 4.82 0 0 0 0 -6.816l-4.592 -4.592" />
-                        <path d="M7 10h-.01" />
-                      </>
-                    </svg>
-                    {tagName}
-                  </p>
-                  )
+                    <p class="relative inline-flex items-center w-full px-4 py-2 text-sm font-medium border-b border-gray-200 rounded-t-lg hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:border-gray-600 dark:hover:bg-gray-600 dark:hover:text-white dark:focus:ring-gray-500 dark:focus:text-white">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="size-4 me-2.5"
+                      >
+                        <>
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M3 8v4.172a2 2 0 0 0 .586 1.414l5.71 5.71a2.41 2.41 0 0 0 3.408 0l3.592 -3.592a2.41 2.41 0 0 0 0 -3.408l-5.71 -5.71a2 2 0 0 0 -1.414 -.586h-4.172a2 2 0 0 0 -2 2z" />
+                          <path d="M18 19l1.592 -1.592a4.82 4.82 0 0 0 0 -6.816l-4.592 -4.592" />
+                          <path d="M7 10h-.01" />
+                        </>
+                      </svg>
+                      {tagName}
+                    </p>
+                  );
                 })
               }
             </div>
@@ -174,28 +179,33 @@ const { proyecto } = Astro.props as { proyecto: Proyecto };
             </svg>
             {proyecto.fecha}
           </span>
-          <a
-            href={proyecto.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-          >
-            Ver más
-            <svg
-              class="rtl:rotate-180 w-3.5 h-3.5 ms-2"
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 14 10"
-            >
-              <path
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M1 5h12m0 0L9 1m4 4L9 9"></path>
-            </svg>
-          </a>
+          {
+            proyecto.url && (
+              <a
+                href={proyecto.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+              >
+                {isSpanish ? "Ver proyecto" : "See projects"}
+                <svg
+                  class="rtl:rotate-180 w-3.5 h-3.5 ms-2"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 14 10"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M1 5h12m0 0L9 1m4 4L9 9"
+                  />
+                </svg>
+              </a>
+            )
+          }
         </div>
       </div>
     </div>

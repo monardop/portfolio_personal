@@ -4,10 +4,13 @@ interface Props {
 }
 
 const { title } = Astro.props;
+
+const locale = Astro.currentLocale ?? "es";
+const isSpanish = locale === "es";
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
   <head>
     <script is:inline>
       (() => {
@@ -26,35 +29,72 @@ const { title } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="author" content="Pablo Monardo" />
-    <meta name="language" content="es" />
+    <meta name="language" content={locale} />
     <link rel="icon" type="" href="/logo.ico" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pablo-monardo-portfolio.netlify.app/"
+    />
+
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pablo-monardo-portfolio.netlify.app/en/"
+    />
+
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pablo-monardo-portfolio.netlify.app/"
+    />
     <meta
       name="description"
-      content="Soy Pablo Monardo, desarrollador frontend especializado en React y Next.js. Descubre mis proyectos y habilidades en mi portfolio."
+      content={isSpanish
+        ? "Pablo Monardo, ingeniero de software full stack con enfoque en ciberseguridad. Experiencia en React, Next.js, TypeScript y Node.js. Descubre mis proyectos."
+        : "Pablo Monardo, full stack software engineer with a focus on cybersecurity. Experience in React, Next.js, TypeScript and Node.js. Explore my projects."}
     />
     <meta
       name="keywords"
-      content="desarrollador frontend, React, Next.js, JavaScript, portfolio, Pablo Monardo"
+      content={isSpanish
+        ? "ingeniero de software, desarrollador full stack, desarrollador frontend, ciberseguridad, React, Next.js, TypeScript, Node.js, SQL, portfolio, Pablo Monardo"
+        : "software engineer, full stack developer, frontend developer, cybersecurity, React, Next.js, TypeScript, Node.js, SQL, portfolio, Pablo Monardo"}
     />
     <meta name="robots" content="index, follow" />
 
-    <meta property="og:title" content="Pablo Monardo | Portfolio" />
+    <meta
+      property="og:title"
+      content={isSpanish
+        ? "Pablo Monardo | Ingeniero de Software y Ciberseguridad"
+        : "Pablo Monardo | Software Engineer & Cybersecurity"}
+    />
     <meta
       property="og:description"
-      content="Explora mis proyectos como desarrollador frontend especializado en React y Next.js."
+      content={isSpanish
+        ? "Explora mis proyectos como desarrollador frontend especializado en React y Next.js."
+        : "Web development, database and cybersecurity projects. Full stack with React, Next.js, TypeScript and Node.js."}
     />
     <meta property="og:image" content="/profile.jpg" />
     <meta
       property="og:url"
-      content="https://pablo-monardo-portfolio.netlify.app/"
+      content={isSpanish
+        ? "https://pablo-monardo-portfolio.netlify.app/"
+        : "https://pablo-monardo-portfolio.netlify.app/en"}
     />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={isSpanish ? "es_AR" : "en_US"} />
 
     <meta name="theme-color" content="#232323" />
-    <link rel="canonical" href="https://pablo-monardo-portfolio.netlify.app/" />
+    <link
+      rel="canonical"
+      href={isSpanish
+        ? "https://pablo-monardo-portfolio.netlify.app/"
+        : "https://pablo-monardo-portfolio.netlify.app/en"}
+    />
   </head>
+
   <body class="relative text-black dark:text-white">
     <div
       class="absolute top-0 bottom-0 z-[-2] min-h-screen w-full bg-gray-50 dark:bg-gray-950

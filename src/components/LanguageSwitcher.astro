@@ -1,0 +1,16 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+const currentLocale = Astro.currentLocale ?? "es";
+const nextLocale = currentLocale === "es" ? "en" : "es";
+
+const nextUrl = getRelativeLocaleUrl(nextLocale);
+---
+
+<a
+  href={nextUrl}
+  aria-label={nextLocale === "en" ? "Switch to English" : "Cambiar a español"}
+  class="rounded-full border border-gray-300 px-3 py-2 dark:border-gray-700"
+>
+  {nextLocale.toUpperCase()}
+</a>
